@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just One Question ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:10px 15px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    position:relative;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.page{display:none;}
+.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+<h2>Hey 😊</h2>
+<p>Are you happy?</p>
+
+<button onclick="happyYes()">Yes 😊</button>
+<button onclick="happyNo()">No 😒</button>
+
+<p id="msg1"></p>
+</div>
+
+<!-- PAGE 2 GAME -->
+<div id="p2" class="page">
+<h2>Game 😏</h2>
+<p>Kya aap mujhe pitna chahte ho?</p>
+
+<button onclick="noHit()">No 😇</button>
+<button id="yesBtn" onmouseover="moveBtn()">Yes 😈</button>
+
+<p id="msg2"></p>
+
+<button onclick="next('p3')">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+<p>Mana aap bht sundar ho 😌</p>
+<p>Par iska matlab ye thodi hai ki din bhar K-drama hi dekhoge 😆</p>
+<p>Kabhi mere msg bhi dekh liya karo...</p>
+
+<button onclick="next('p4')">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+<p>Dekho yrr... aaj tak kisi ko nahi bola 😶</p>
+<p>Ek baat bolni hai aapko...</p>
+<p>Next page par likhi hai... padhkar reply jarur dena 😌</p>
+
+<button onclick="next('p5')">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="p5" class="page">
+<p>Yrr vo baat... ummmmm 😶</p>
+<p>Mujhe sharam aa rahi hai kese batau 😅</p>
+<p>Ek kaam karo... next page par pakka likha hai 😭</p>
+
+<button onclick="next('p6')">Next</button>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div id="p6" class="page">
+<h2>🙂</h2>
+<p>Aap bht asse ho ❤️</p>
+<p>Bas ye hi bolna tha...</p>
+<p>han ek bat or bolni thi ki ....................................shi me acche ho aap </p>
+</div>
+
+</div>
+
+<script>
+
+function next(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function happyNo(){
+    document.getElementById("msg1").innerText="Hmmm... 'Yes' karke dekho, happy ho jaoge 😌";
+}
+
+function happyYes(){
+    document.getElementById("msg1").innerText="Chalo ab smile karo 😊😊 ese!";
+    setTimeout(()=>next('p2'),1500);
+}
+
+function noHit(){
+    document.getElementById("msg2").innerText="Haan mujhe pata hai 😇 main hu hi itna masoom";
+}
+
+function moveBtn(){
+    let btn=document.getElementById("yesBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*200+"px";
+    btn.style.left=Math.random()*200+"px";
+}
+
+</script>
+
+</body>
+</html>
